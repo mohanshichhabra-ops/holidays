@@ -22,6 +22,9 @@ class TestBrazil(CommonCountryTests, TestCase):
         super().setUpClass(
             Brazil,
             years_all_subdivs=range(1995, 2050),
+            years_subdiv_belo_horizonte_capital=range(1966, 2050),
+            years_subdiv_curitiba_capital=range(1966, 2050),
+            years_subdiv_recife_capital=range(1966, 2050),
             years_subdiv_são_paulo_capital=range(1967, 2050),
         )
 
@@ -118,6 +121,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             "AP": 2008,
             "MT": 2003,
             "RJ": 2002,
+            "Rio de Janeiro Capital": 2002,
             "São Paulo Capital": 2004,
         }
         for subdiv, holidays in self.subdiv_holidays.items():
@@ -158,7 +162,7 @@ class TestBrazil(CommonCountryTests, TestCase):
 
         # PUBLIC.
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "RJ":
+            if subdiv in {"RJ", "Rio de Janeiro Capital"}:
                 self.assertHolidayName(
                     name,
                     holidays,
@@ -204,11 +208,20 @@ class TestBrazil(CommonCountryTests, TestCase):
 
         # PUBLIC.
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "São Paulo Capital":
-                self.assertHolidayName(name, holidays, dts)
-                self.assertHolidayName(name, holidays, range(1996, self.end_year))
-            else:
-                self.assertNoHolidayName(name, holidays)
+            match subdiv:
+                case "Belo Horizonte Capital":
+                    self.assertHolidayName(name, holidays, dts)
+                    self.assertHolidayName(name, holidays, range(1967, self.end_year))
+                    self.assertNoHolidayName(name, holidays, 1966)
+                case "Curitiba Capital":
+                    self.assertHolidayName(name, holidays, dts)
+                    self.assertHolidayName(name, holidays, range(1968, self.end_year))
+                    self.assertNoHolidayName(name, holidays, 1966, 1967)
+                case "São Paulo Capital":
+                    self.assertHolidayName(name, holidays, dts)
+                    self.assertHolidayName(name, holidays, range(1996, self.end_year))
+                case _:
+                    self.assertNoHolidayName(name, holidays)
 
     def test_public_servants_day(self):
         name = "Dia do Servidor Público"
@@ -339,12 +352,18 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "São João"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "AL":
-                self.assertHolidayName(
-                    name, holidays, (f"{year}-06-24" for year in range(1996, self.end_year))
-                )
-            else:
-                self.assertNoHolidayName(name, holidays)
+            match subdiv:
+                case "AL":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-06-24" for year in range(1996, self.end_year))
+                    )
+                case "Recife Capital":
+                    self.assertHolidayName(
+                        name, holidays, (f"{year}-06-24" for year in range(1967, self.end_year))
+                    )
+                    self.assertNoHolidayName(name, holidays, 1966)
+                case _:
+                    self.assertNoHolidayName(name, holidays)
 
     def test_saint_peters_day(self):
         name = "São Pedro"
@@ -520,10 +539,35 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "Execução de Tiradentes"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "MG":
+            if subdiv in {"MG", "Belo Horizonte Capital"}:
                 self.assertHolidayName(
                     name, holidays, (f"{year}-04-21" for year in range(1996, self.end_year))
                 )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 1996))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_assumption_of_our_lady(self):
+        name = "Assunção de Nossa Senhora"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Belo Horizonte Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-08-15" for year in range(1967, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, 1966)
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_immaculate_conception(self):
+        name = "Imaculada Conceição"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Belo Horizonte Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-12-08" for year in range(1967, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, 1966)
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -573,7 +617,7 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "Revolução Pernambucana de 1817"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "PE":
+            if subdiv in {"PE", "Recife Capital"}:
                 self.assertHolidayName(
                     name,
                     holidays,
@@ -591,7 +635,31 @@ class TestBrazil(CommonCountryTests, TestCase):
                 self.assertHolidayName(
                     name, holidays, (f"{year}-03-06" for year in range(2018, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1996, 2008))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2008))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_our_lady_of_mount_carmel(self):
+        name = "Nossa Senhora do Carmo"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Recife Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-07-16" for year in range(1967, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, 1966)
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_our_lady_of_conception(self):
+        name = "Nossa Senhora da Conceição"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Recife Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-12-08" for year in range(1967, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, 1966)
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -610,11 +678,11 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "Nossa Senhora do Rocio"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "PR":
+            if subdiv in {"PR", "Curitiba Capital"}:
                 self.assertHolidayName(
                     name, holidays, (f"{year}-11-15" for year in range(2014, self.end_year))
                 )
-                self.assertNoHolidayName(name, holidays, range(1996, 2014))
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2014))
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -622,11 +690,25 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "Emancipação do Paraná"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "PR":
+            if subdiv in {"PR", "Curitiba Capital"}:
                 self.assertHolidayName(
                     name, holidays, (f"{year}-12-19" for year in range(1996, 2014))
                 )
-                self.assertNoHolidayName(name, holidays, range(2014, self.end_year))
+                self.assertNoHolidayName(
+                    name, holidays, range(self.start_year, 1996), range(2014, self.end_year)
+                )
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_our_lady_of_light_of_pinhais(self):
+        name = "Nossa Senhora da Luz dos Pinhais"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Curitiba Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-09-08" for year in range(1967, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, 1966)
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -634,11 +716,23 @@ class TestBrazil(CommonCountryTests, TestCase):
         name = "São Jorge"
         self.assertNoHolidayName(name)
         for subdiv, holidays in self.subdiv_holidays.items():
-            if subdiv == "RJ":
+            if subdiv in {"RJ", "Rio de Janeiro Capital"}:
                 self.assertHolidayName(
                     name, holidays, (f"{year}-04-23" for year in range(2008, self.end_year))
                 )
                 self.assertNoHolidayName(name, holidays, range(1996, 2008))
+            else:
+                self.assertNoHolidayName(name, holidays)
+
+    def test_saint_sebastians_day(self):
+        name = "São Sebastião"
+        self.assertNoHolidayName(name)
+        for subdiv, holidays in self.subdiv_holidays.items():
+            if subdiv == "Rio de Janeiro Capital":
+                self.assertHolidayName(
+                    name, holidays, (f"{year}-01-20" for year in range(2010, self.end_year))
+                )
+                self.assertNoHolidayName(name, holidays, range(self.start_year, 2010))
             else:
                 self.assertNoHolidayName(name, holidays)
 
@@ -791,6 +885,7 @@ class TestBrazil(CommonCountryTests, TestCase):
         self.assertLocalizedHolidays(
             ("2023-01-01", "Confraternização Universal"),
             ("2023-01-04", "Criação do Estado"),
+            ("2023-01-20", "São Sebastião"),
             ("2023-01-23", "Dia do Evangélico"),
             ("2023-01-25", "Aniversário da Cidade de São Paulo"),
             ("2023-02-20", "Carnaval"),
@@ -814,6 +909,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-07-02", "Independência da Bahia"),
             ("2023-07-08", "Emancipação política de Sergipe"),
             ("2023-07-09", "Revolução Constitucionalista"),
+            ("2023-07-16", "Nossa Senhora do Carmo"),
             ("2023-07-25", "São Tiago"),
             ("2023-07-26", "Fundação da cidade de Goiás"),
             ("2023-07-28", "Adesão do Maranhão à independência do Brasil"),
@@ -822,11 +918,15 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-08-13", "Dia do Estado de Santa Catarina"),
             (
                 "2023-08-15",
-                "Adesão do Grão-Pará à independência do Brasil; Nossa Senhora da Assunção",
+                "Adesão do Grão-Pará à independência do Brasil; Assunção de Nossa Senhora; "
+                "Nossa Senhora da Assunção",
             ),
             ("2023-09-05", "Elevação do Amazonas à categoria de província"),
             ("2023-09-07", "Independência do Brasil"),
-            ("2023-09-08", "Dia da Amazônia; Nossa Senhora da Natividade"),
+            (
+                "2023-09-08",
+                "Dia da Amazônia; Nossa Senhora da Luz dos Pinhais; Nossa Senhora da Natividade",
+            ),
             ("2023-09-13", "Criação do Território Federal"),
             ("2023-09-16", "Emancipação Política de Alagoas"),
             ("2023-09-20", "Dia do Gaúcho"),
@@ -843,6 +943,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-11-20", "Consciência Negra"),
             ("2023-11-26", "Dia de Santa Catarina de Alexandria"),
             ("2023-11-30", "Dia do Evangélico"),
+            ("2023-12-08", "Imaculada Conceição; Nossa Senhora da Conceição"),
             ("2023-12-24", "Véspera de Natal"),
             ("2023-12-25", "Natal"),
             ("2023-12-31", "Véspera de Ano-Novo"),
@@ -853,6 +954,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             "en_US",
             ("2023-01-01", "Universal Fraternization Day"),
             ("2023-01-04", "State Creation Day"),
+            ("2023-01-20", "Saint Sebastian's Day"),
             ("2023-01-23", "Evangelical Day"),
             ("2023-01-25", "São Paulo City Anniversary"),
             ("2023-02-20", "Carnival"),
@@ -876,16 +978,21 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-07-02", "Bahia Independence Day"),
             ("2023-07-08", "Sergipe Political Emancipation Day"),
             ("2023-07-09", "Constitutionalist Revolution"),
+            ("2023-07-16", "Our Lady of Mount Carmel"),
             ("2023-07-25", "Saint James' Day"),
             ("2023-07-26", "Foundation of Goiás city"),
             ("2023-07-28", "Maranhão joining to independence of Brazil"),
             ("2023-08-05", "State Founding Day"),
             ("2023-08-07", "Rio Grande do Norte Day"),
             ("2023-08-13", "Santa Catarina State Day"),
-            ("2023-08-15", "Grão-Pará joining to independence of Brazil; Our Lady of Assumption"),
+            (
+                "2023-08-15",
+                "Assumption of Our Lady; Grão-Pará joining to independence of Brazil; "
+                "Our Lady of Assumption",
+            ),
             ("2023-09-05", "Elevation of Amazonas to province"),
             ("2023-09-07", "Independence Day"),
-            ("2023-09-08", "Amazonia Day; Our Lady of Nativity"),
+            ("2023-09-08", "Amazonia Day; Our Lady of Light of Pinhais; Our Lady of Nativity"),
             ("2023-09-13", "Creation of the Federal Territory"),
             ("2023-09-16", "Political Emancipation of Alagoas"),
             ("2023-09-20", "Gaucho Day"),
@@ -902,6 +1009,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-11-20", "Black Awareness Day"),
             ("2023-11-26", "Saint Catherine of Alexandria Day"),
             ("2023-11-30", "Evangelical Day"),
+            ("2023-12-08", "Immaculate Conception; Our Lady of Conception"),
             ("2023-12-24", "Christmas Eve"),
             ("2023-12-25", "Christmas Day"),
             ("2023-12-31", "New Year's Eve"),
@@ -912,6 +1020,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             "uk",
             ("2023-01-01", "День всесвітнього братання"),
             ("2023-01-04", "День створення штату"),
+            ("2023-01-20", "День Святого Себастьяна"),
             ("2023-01-23", "Євангельський день"),
             ("2023-01-25", "Річниця міста Сан-Паулу"),
             ("2023-02-20", "Карнавал"),
@@ -935,6 +1044,7 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-07-02", "День незалежності Баїї"),
             ("2023-07-08", "День політичного звільнення Сержипі"),
             ("2023-07-09", "День Конституціоналістської революції"),
+            ("2023-07-16", "День Богоматері Кармельської"),
             ("2023-07-25", "День Святого Якова"),
             ("2023-07-26", "День заснування міста Гояс"),
             ("2023-07-28", "День приєдання Мараньяна до незалежності Бразилії"),
@@ -943,11 +1053,15 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-08-13", "День штату Санта-Катарина"),
             (
                 "2023-08-15",
-                "День Богоматері Внебовзяття; День приєдання Гран-Пара до незалежності Бразилії",
+                "День Богоматері Внебовзяття; День Внебовзяття Богоматері; "
+                "День приєдання Гран-Пара до незалежності Бразилії",
             ),
             ("2023-09-05", "День піднесення Амазонас до категорії провінцій"),
             ("2023-09-07", "День незалежності Бразилії"),
-            ("2023-09-08", "День Амазонії; День Богоматері Різдва"),
+            (
+                "2023-09-08",
+                "День Амазонії; День Богоматері Різдва; День Богоматері Світла Піньяйса",
+            ),
             ("2023-09-13", "День створення федеральної території"),
             ("2023-09-16", "День політичного звільнення Алагоаса"),
             ("2023-09-20", "День Гаучо"),
@@ -964,6 +1078,10 @@ class TestBrazil(CommonCountryTests, TestCase):
             ("2023-11-20", "День свідомості темношкірих"),
             ("2023-11-26", "День Святої Катерини Александрійської"),
             ("2023-11-30", "Євангельський день"),
+            (
+                "2023-12-08",
+                "День Богоматері Непорочного зачаття; День Непорочного зачаття Діви Марії",
+            ),
             ("2023-12-24", "Святий вечір"),
             ("2023-12-25", "Різдво Христове"),
             ("2023-12-31", "Переддень Нового року"),

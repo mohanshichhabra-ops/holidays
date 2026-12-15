@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-10-11 21:41-0300\n"
+"PO-Revision-Date: 2026-12-15 10:35+0530\n"
 "Last-Translator: Luiz Felipe Fonseca <fonseca@me.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: en_US\n"
@@ -200,6 +200,14 @@ msgstr "Maranhão joining to independence of Brazil"
 msgid "Execução de Tiradentes"
 msgstr "Tiradentes' Execution"
 
+#. Assumption of Our Lady.
+msgid "Assunção de Nossa Senhora"
+msgstr "Assumption of Our Lady"
+
+#. Immaculate Conception.
+msgid "Imaculada Conceição"
+msgstr "Immaculate Conception"
+
 #. State Creation Day.
 msgid "Criação do Estado"
 msgstr "State Creation Day"
@@ -216,6 +224,14 @@ msgstr "State Founding Day"
 msgid "Revolução Pernambucana de 1817"
 msgstr "Pernambuco Revolution of 1817"
 
+#. Our Lady of Mount Carmel.
+msgid "Nossa Senhora do Carmo"
+msgstr "Our Lady of Mount Carmel"
+
+#. Our Lady of Conception.
+msgid "Nossa Senhora da Conceição"
+msgstr "Our Lady of Conception"
+
 #. Piauí Day.
 msgid "Dia do Piauí"
 msgstr "Piauí Day"
@@ -228,9 +244,17 @@ msgstr "Our Lady of Rocio"
 msgid "Emancipação do Paraná"
 msgstr "Political Emancipation of Paraná"
 
+#. Our Lady of Light of Pinhais.
+msgid "Nossa Senhora da Luz dos Pinhais"
+msgstr "Our Lady of Light of Pinhais"
+
 #. Saint George's Day.
 msgid "São Jorge"
 msgstr "Saint George's Day"
+
+#. Saint Sebastian's Day.
+msgid "São Sebastião"
+msgstr "Saint Sebastian's Day"
 
 #. Rio Grande do Norte Day.
 msgid "Dia do Rio Grande do Norte"

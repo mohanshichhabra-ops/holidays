@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-10-11 21:41-0300\n"
+"PO-Revision-Date: 2026-12-15 10:35+0530\n"
 "Last-Translator: Luiz Felipe Fonseca <fonseca@me.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: pt_BR\n"
@@ -200,6 +200,14 @@ msgstr ""
 msgid "Execução de Tiradentes"
 msgstr ""
 
+#. Assumption of Our Lady.
+msgid "Assunção de Nossa Senhora"
+msgstr ""
+
+#. Immaculate Conception.
+msgid "Imaculada Conceição"
+msgstr ""
+
 #. State Creation Day.
 msgid "Criação do Estado"
 msgstr ""
@@ -216,6 +224,14 @@ msgstr ""
 msgid "Revolução Pernambucana de 1817"
 msgstr ""
 
+#. Our Lady of Mount Carmel.
+msgid "Nossa Senhora do Carmo"
+msgstr ""
+
+#. Our Lady of Conception.
+msgid "Nossa Senhora da Conceição"
+msgstr ""
+
 #. Piauí Day.
 msgid "Dia do Piauí"
 msgstr ""
@@ -228,8 +244,16 @@ msgstr ""
 msgid "Emancipação do Paraná"
 msgstr ""
 
+#. Our Lady of Light of Pinhais.
+msgid "Nossa Senhora da Luz dos Pinhais"
+msgstr ""
+
 #. Saint George's Day.
 msgid "São Jorge"
+msgstr ""
+
+#. Saint Sebastian's Day.
+msgid "São Sebastião"
 msgstr ""
 
 #. Rio Grande do Norte Day.

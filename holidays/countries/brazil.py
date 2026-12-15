@@ -31,15 +31,26 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         * [Portaria MGI n. 11.460, de 29.12.2025](https://web.archive.org/web/20251231172054/https://www.in.gov.br/en/web/dou/-/portaria-mgi-n-11.460-de-29-de-dezembro-de-2025-678388627)
 
     Subdivisions Holidays References:
+        * Belo Horizonte Capital:
+            * [Lei Municipal n. 1.327, de 08.02.1967](https://web.archive.org/web/20260518061341/https://prefeitura.pbh.gov.br/noticias/confira-o-funcionamento-da-prefeitura-no-feriado-da-assuncao-de-nossa-senhora)
+            * [Lei Municipal n. 11.397, de 30.08.2022](https://web.archive.org/web/20260418063230/https://www.cmbh.mg.gov.br/atividade-legislativa/pesquisar-legislacao/lei/11397/2022)
+        * Curitiba Capital:
+            * [Feriados Municipais de Curitiba 2023](https://web.archive.org/web/20241223142154/https://www.curitiba.pr.gov.br/conteudo/feriados-municipais-de-curitiba-2023/210)
+            * [Decreto n. 95, de 2024](https://web.archive.org/web/20261206114722/https://mid.curitiba.pr.gov.br/2024/00429306.pdf)
         * Parana:
             * [Lei n. 18.384, de 17.12.2014](https://web.archive.org/web/20240613145927/https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=134573&codItemAto=816343)
         * Pernambuco:
             * [Lei n. 13.386, de 24.12.2007](https://web.archive.org/web/20210727183402/http://legis.alepe.pe.gov.br/texto.aspx?id=3767&tipo=TEXTOORIGINAL)
             * [Lei n. 16.059, de 08.06.2017](https://web.archive.org/web/20250420091334/https://legis.alepe.pe.gov.br/texto.aspx?id=28224&tipo=TEXTOORIGINAL)
             * [Pontos Facultativos, Feriados, Festas](https://web.archive.org/web/20200624203011/https://www.pe.gov.br/conheca/datas/)
+        * Recife Capital:
+            * [Lei Municipal n. 9.777, de 1967](https://web.archive.org/web/20250220065245/http://www.legiscidade.recife.pe.gov.br/lei/09777/)
+            * [Feriados Municipais](https://web.archive.org/web/20260816131331/https://www2.recife.pe.gov.br/servico/feriados-municipais)
         * Rio de Janeiro:
             * [Lei n. 5198, de 05.03.2008](https://web.archive.org/web/20160303175842/http://alerjln1.alerj.rj.gov.br/CONTLEI.NSF/c8aa0900025feef6032564ec0060dfff/1baf90ca125ff96f8325740a00776600)
             * [Lei n. 5243, de 14.05.2008](https://web.archive.org/web/20201106190517/http://alerjln1.alerj.rj.gov.br/contlei.nsf/351902c88b9f0cde03256bcf00607a5b/063f7c027766eab48325744a007a4ab0)
+        * Rio de Janeiro Capital:
+            * [Lei Municipal n. 5.146, de 07.01.2010](https://aplicnt.camara.rj.gov.br/APL/Legislativos/contlei.nsf/50ad008247b8f030032579ea0073d588/16c43624769762c003257706007313af)
         * São Paulo Capital:
             * [Lei Municipal n. 13.707, de 07.01.2004](https://web.archive.org/web/20250519045554/http://legislacao.prefeitura.sp.gov.br/leis/lei-13707-de-7-de-janeiro-de-2004/consolidado)
             * [Anexo Único Integrante do Decreto n. 56.756, de 04.01.2016](https://web.archive.org/web/20251224031221/https://legislacao.prefeitura.sp.gov.br/leis/decreto-56756-de-04-de-janeiro-de-2016/anexo/5ec3d7a71411926001a56c56/Anexo%20Único%20do%20Decreto%20nº%2056.756_2016.pdf)
@@ -78,6 +89,10 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         "SP",
         "TO",
         # Cities.
+        "Belo Horizonte Capital",
+        "Curitiba Capital",
+        "Recife Capital",
+        "Rio de Janeiro Capital",
         "São Paulo Capital",
     )
     subdivisions_aliases = {
@@ -198,8 +213,16 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
 
     def _populate_subdiv_holidays(self):
         # Lei n. 9.093, de 12.09.1995
-        # Lei Municipal n. 7.008, de 6.04.1967
-        if self._year >= 1996 or self.subdiv == "São Paulo Capital":
+        # Lei Municipal n. 1.327, de 08.02.1967 (Belo Horizonte)
+        # Lei Municipal n. 3.015, de 24.08.1967 (Curitiba)
+        # Lei Municipal n. 7.008, de 6.04.1967 (São Paulo)
+        # Lei Municipal n. 9.777, de 1967 (Recife)
+        if self._year >= 1996 or self.subdiv in {
+            "Belo Horizonte Capital",
+            "Curitiba Capital",
+            "Recife Capital",
+            "São Paulo Capital",
+        }:
             super()._populate_subdiv_holidays()
 
     def _populate_subdiv_ac_public_holidays(self):
@@ -313,6 +336,22 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         # Tiradentes' Execution.
         self._add_holiday_apr_21(tr("Execução de Tiradentes"))
 
+    def _populate_subdiv_belo_horizonte_capital_public_holidays(self):
+        if self._year >= 1996:
+            self._populate_subdiv_mg_public_holidays()
+
+        # Established by Lei Municipal n. 1.327, de 08.02.1967.
+        # Consolidated by Lei Municipal n. 11.397, de 30.08.2022.
+        if self._year >= 1967:
+            # Corpus Christi.
+            self._add_corpus_christi_day(tr("Corpus Christi"))
+
+            # Assumption of Our Lady.
+            self._add_assumption_of_mary_day(tr("Assunção de Nossa Senhora"))
+
+            # Immaculate Conception.
+            self._add_immaculate_conception_day(tr("Imaculada Conceição"))
+
     def _populate_subdiv_ms_public_holidays(self):
         # State Creation Day.
         self._add_holiday_oct_11(tr("Criação do Estado"))
@@ -341,6 +380,21 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
             else:
                 self._add_holiday_1st_sun_of_mar(name)
 
+    def _populate_subdiv_recife_capital_public_holidays(self):
+        if self._year >= 1996:
+            self._populate_subdiv_pe_public_holidays()
+
+        # Established by Lei Municipal n. 9.777, de 1967.
+        if self._year >= 1967:
+            # Saint John's Day.
+            self._add_saint_johns_day(tr("São João"))
+
+            # Our Lady of Mount Carmel.
+            self._add_holiday_jul_16(tr("Nossa Senhora do Carmo"))
+
+            # Our Lady of Conception.
+            self._add_immaculate_conception_day(tr("Nossa Senhora da Conceição"))
+
     def _populate_subdiv_pi_public_holidays(self):
         # Piauí Day.
         self._add_holiday_oct_19(tr("Dia do Piauí"))
@@ -354,6 +408,19 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         else:
             # Political Emancipation of Paraná.
             self._add_holiday_dec_19(tr("Emancipação do Paraná"))
+
+    def _populate_subdiv_curitiba_capital_public_holidays(self):
+        if self._year >= 1996:
+            self._populate_subdiv_pr_public_holidays()
+
+        # Established by Lei Municipal n. 3.015, de 24.08.1967.
+        if self._year >= 1968:
+            # Corpus Christi.
+            self._add_corpus_christi_day(tr("Corpus Christi"))
+
+        if self._year >= 1967:
+            # Our Lady of Light of Pinhais.
+            self._add_holiday_sep_8(tr("Nossa Senhora da Luz dos Pinhais"))
 
     def _populate_subdiv_rj_public_holidays(self):
         # Established by Lei n. 5243.
@@ -369,6 +436,14 @@ class Brazil(ObservedHolidayBase, ChristianHolidays, InternationalHolidays):
         if 2002 <= self._year <= 2023:
             # Black Awareness Day.
             self._add_holiday_nov_20(tr("Consciência Negra"))
+
+    def _populate_subdiv_rio_de_janeiro_capital_public_holidays(self):
+        self._populate_subdiv_rj_public_holidays()
+
+        # Lei Municipal n. 5.146, de 07.01.2010.
+        if self._year >= 2010:
+            # Saint Sebastian's Day.
+            self._add_holiday_jan_20(tr("São Sebastião"))
 
     def _populate_subdiv_rn_public_holidays(self):
         if self._year >= 2000:

@@ -14,10 +14,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Holidays 0.107\n"
+"Project-Id-Version: Holidays 0.111\n"
 "Report-Msgid-Bugs-To: l10n@vacanza.dev\n"
 "POT-Creation-Date: 2024-10-15 20:48+0300\n"
-"PO-Revision-Date: 2026-10-11 21:41-0300\n"
+"PO-Revision-Date: 2026-12-15 10:35+0530\n"
 "Last-Translator: Luiz Felipe Fonseca <fonseca@me.com>\n"
 "Language-Team: Holidays Localization Team\n"
 "Language: uk\n"
@@ -200,6 +200,14 @@ msgstr "День приєдання Мараньяна до незалежнос
 msgid "Execução de Tiradentes"
 msgstr "День страти Тирадентіса"
 
+#. Assumption of Our Lady.
+msgid "Assunção de Nossa Senhora"
+msgstr "День Внебовзяття Богоматері"
+
+#. Immaculate Conception.
+msgid "Imaculada Conceição"
+msgstr "День Непорочного зачаття Діви Марії"
+
 #. State Creation Day.
 msgid "Criação do Estado"
 msgstr "День створення штату"
@@ -216,6 +224,14 @@ msgstr "День заснування штату"
 msgid "Revolução Pernambucana de 1817"
 msgstr "День Пернамбуканської революції 1817 року"
 
+#. Our Lady of Mount Carmel.
+msgid "Nossa Senhora do Carmo"
+msgstr "День Богоматері Кармельської"
+
+#. Our Lady of Conception.
+msgid "Nossa Senhora da Conceição"
+msgstr "День Богоматері Непорочного зачаття"
+
 #. Piauí Day.
 msgid "Dia do Piauí"
 msgstr "День Піауї"
@@ -228,9 +244,17 @@ msgstr "День Богоматері Росіо"
 msgid "Emancipação do Paraná"
 msgstr "День політичного звільнення Парани"
 
+#. Our Lady of Light of Pinhais.
+msgid "Nossa Senhora da Luz dos Pinhais"
+msgstr "День Богоматері Світла Піньяйса"
+
 #. Saint George's Day.
 msgid "São Jorge"
 msgstr "День Святого Георгія"
+
+#. Saint Sebastian's Day.
+msgid "São Sebastião"
+msgstr "День Святого Себастьяна"
 
 #. Rio Grande do Norte Day.
 msgid "Dia do Rio Grande do Norte"
